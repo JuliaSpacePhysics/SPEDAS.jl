@@ -35,8 +35,9 @@ end
     @test SPEDAS.get_coord(geo) == "GEO"
 
     @test cotrans(GEI => GEO, pos) ≈ expected
-    gse = cotrans(GSE(), pos)
+    gse = cotrans(GSE, pos)
     @test SPEDAS.get_coord(gse) == "GSE"
+    @test cotrans("gse", pos) ≈ gse
     @test cotrans(GEI, gse) ≈ pos
 end
 

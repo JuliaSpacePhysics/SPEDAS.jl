@@ -42,7 +42,8 @@ setcoord(coord; kwargs...) = da -> setcoord(da, coord; kwargs...)
     cotrans(out, A, [times]; in=get_coord(A))
     cotrans(in => out, A, [times])
 
-Transform data to the `out` coordinate system with [`GeoCotrans`](https://juliaspacephysics.github.io/GeoCotrans.jl) and update its coordinate metadata ([`setcoord`](@ref)), e.g. `cotrans(GSM, A)`.
+Transform data to the `out` coordinate system and update its coordinate metadata ([`setcoord`](@ref)), e.g. `cotrans(GSM, A)`.
+`in`/`out` may also be names, e.g. `"gse"` (case-insensitive) as in CDF `COORDINATE_SYSTEM` metadata.
 
 References:
 
@@ -50,8 +51,13 @@ References:
 """
 function cotrans(out, A, args...; in = get_coord(A), kw...)
     isnothing(in) && throw(ArgumentError("input coordinate system required; use `cotrans(in => out, A, times)` or pass `in = ...`"))
-    return setcoord(GeoCotrans.transform(in => out, A, args...; kw...), nameof(GeoCotrans.frametype(out)))
+    in, out = _coord_spec(in), _coord_spec(out)
+    return setcoord(GeoCotrans.transform(in => out, A, args...; kw...), Symbol(out))
 end
+
+_coord_spec(x::Union{Symbol, AbstractString}) =
+    @something GeoCotrans.frame(x) throw(ArgumentError("unknown coordinate system $(repr(x))"))
+_coord_spec(x) = x
 
 cotrans(pair::Pair, A, args...; kw...) =
     cotrans(last(pair), A, args...; in = first(pair), kw...)

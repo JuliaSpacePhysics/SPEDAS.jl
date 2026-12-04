@@ -18,7 +18,7 @@ TimeseriesUtilities = "31d49243-0742-49c1-b8d2-db113b74581e"
 
 [compat]
 ConstructionBase = "1"
-GeoCotrans = "0.3.7"
+GeoCotrans = "0.4"
 MinimumVarianceAnalysis = "0.2"
 MultiSpacecraftAnalysis = "0.2"
 PlasmaWaves = "0.2"
