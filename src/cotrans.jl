@@ -14,7 +14,7 @@ function setcoord(da, coord_out; old_coords = get_coords(da))
     old_new_pairs = [[old => coord for old in old_coords]; [lowercase(old) => lowercase(coord) for old in old_coords]]
     has_old(s) = any(p -> occursin(first(p), s), old_new_pairs)
 
-    m = meta(da)
+    m = getmeta(da)
     metadata_pairs = Pair{String, Any}["COORDINATE_SYSTEM" => coord]
     for field in ("LABLAXIS", "UNITS", "FIELDNAM", "CATDESC", "DICT_KEY") ∩ keys(m)
         value = m[field]
